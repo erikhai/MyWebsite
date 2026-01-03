@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+    /* Colors */
+    --color-border: hsl(217 33% 17%);
+    --color-input: hsl(217 33% 17%);
+    --color-ring: hsl(222 47% 11%);
+    /* Dark Blueish Coding Vibe */
+    --color-background: hsl(222 47% 11%);
+    --color-foreground: hsl(210 40% 98%);
+
+    --color-primary: hsl(217 91% 60%);
+    --color-primary-foreground: hsl(222 47% 11%);
+
+    /* Dark Theme Colors */
+    --color-border: hsl(217 33% 17%);
+    --color-input: hsl(217 33% 17%);
+    --color-ring: hsl(217 91% 60%);
+
+    --color-secondary: hsl(217 33% 17%);
+    --color-secondary-foreground: hsl(210 40% 98%);
+
+    --color-destructive: hsl(0 62.8% 30.6%);
+    --color-destructive-foreground: hsl(210 40% 98%);
+
+    --color-muted: hsl(217 33% 17%);
+    --color-muted-foreground: hsl(215 20.2% 65.1%);
+
+    --color-accent: hsl(217 33% 17%);
+    --color-accent-foreground: hsl(210 40% 98%);
+
+    --color-popover: hsl(222 47% 11%);
+    --color-popover-foreground: hsl(210 40% 98%);
+
+    --color-card: hsl(222 47% 14%);
+    /* Slightly lighter than bg */
+    --color-card-foreground: hsl(210 40% 98%);
+
+    /* Animation Keyframes */
+    --animate-float: float 6s ease-in-out infinite;
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    --animate-pulse: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+    }
+
+    --animate-slide-up: slideUp 0.8s ease-out forwards;
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    --animate-fade-in: fadeIn 0.5s ease-out forwards;
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Custom Utilities */
+    --glow-box: 0 0 15px rgba(124, 58, 237, 0.3);
+}
+
+/* Base Styles */
+:root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: 240 10% 3.9%;
+        --foreground: 0 0% 98%;
+    }
+
+    /* Dark Theme Overrides */
+    /* Since Tailwind v4 uses CSS variables natively for theme, we can override them in a simpler way if structured correctly, 
+     but here we will just rely on the user preferences or manual class switching if implemented. 
+     For now, let's keep it simple and light-mode focused or basic dark support.
+     Wait, I should probably provide a dark theme override block if I want "Premium Design".
+  */
+}
+
+body {
+    @apply bg-background text-foreground antialiased;
+}
+
+/* Custom utility class for glow effect since it's tricky to do purely in theme config */
+.hover\:glow-box:hover {
+    box-shadow: 0 0 20px rgba(100, 100, 255, 0.2);
+}
+
+.glow-text {
+    text-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+}
+
+.hover\:glow-text:hover {
+    text-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #4f46e5, #9333ea);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
